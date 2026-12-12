@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="六角排序" />
+  <meta name="theme-color" content="#131029" />
+  <title>六角排序 — Hexa Sort</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⬡</span>
+        <div>
+          <h1>六角排序</h1>
+          <span class="sub">HEXA SORT 2.5D</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnMusic" class="icon-btn active" type="button" aria-label="背景音樂開關" title="背景音樂開關">🎵</button>
+        <button id="btnSound" class="icon-btn active" type="button" aria-label="音效開關" title="音效開關">🔊</button>
+        <button id="btnRestart" class="icon-btn" type="button" aria-label="重玩本關" title="重玩本關">↻</button>
+      </div>
+    </header>
+
+    <!-- Level & Goal Progress -->
+    <section class="goal-bar">
+      <div class="lv-pill">LV.<strong id="levelVal">1</strong></div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div id="goalFill" class="progress-fill"></div>
+        </div>
+        <span id="goalText" class="goal-text">0 / 40 片</span>
+      </div>
+      <div class="score-pill">SCORE <strong id="scoreVal">0</strong></div>
+    </section>
+
+    <!-- Combined 2.5D Honeycomb Board + 3-Stack Drag Tray -->
+    <main class="stage">
+      <div id="boardFrame" class="board-frame">
+        <canvas id="gameCanvas" width="390" height="530"></canvas>
+        <div id="calloutLayer" class="callout-layer" aria-live="polite"></div>
+        <div id="toolBanner" class="tool-banner hidden"></div>
+
+        <!-- Level Clear / Game Over Overlay -->
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <div id="overlayEmoji" class="overlay-emoji" aria-hidden="true">⬡✨🎉</div>
+            <h2 id="overlayTitle">第 1 關完成！</h2>
+            <p id="overlayDesc">太療癒啦！準備進入下一張蜂巢關卡！</p>
+            <div class="result-box">
+              <div><span>目前關卡</span><strong id="resLevel">1</strong></div>
+              <div><span>累計分數</span><strong id="resScore">0</strong></div>
+              <div><span>最高關卡</span><strong id="resBest">1</strong></div>
+            </div>
+            <button id="btnOverlayAction" class="primary-btn" type="button">挑戰下一關 ›</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3 Classic Ad-Free Boosters -->
+    <footer class="boosters-bar">
+      <button id="btnHammer" class="booster-btn" type="button">
+        <span class="b-icon">🔨</span>
+        <span class="b-name">鐵鎚</span>
+        <span id="cntHammer" class="b-cnt">3</span>
+      </button>
+      <button id="btnSwap" class="booster-btn" type="button">
+        <span class="b-icon">🔄</span>
+        <span class="b-name">交換</span>
+        <span id="cntSwap" class="b-cnt">3</span>
+      </button>
+      <button id="btnRefresh" class="booster-btn" type="button">
+        <span class="b-icon">🔀</span>
+        <span class="b-name">重洗</span>
+        <span id="cntRefresh" class="b-cnt">3</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

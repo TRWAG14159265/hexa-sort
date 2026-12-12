@@ -1,0 +1,19 @@
+{
+  "name": "六角排序 — Hexa Sort",
+  "short_name": "六角排序",
+  "description": "專為 iPhone 單指拖曳打造的 2.5D 立體六角色彩分類與 ASMR 連鎖消除遊戲",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#131029",
+  "theme_color": "#131029",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
